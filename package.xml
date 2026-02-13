@@ -13,14 +13,17 @@
     <macro>
       <name>Set View Quality Low (All)</name>
       <description>Set the view quality of all open objects to low to speed up rendering</description>
+      <subdirectory>./</subdirectory>
       <file>SetQualityLowAll.FCMacro</file>
       <file>SetQualityLowAll.svg</file>   
     </macro>
     <macro>
       <name>Set View Quality High (All)</name>
       <description>Set the view quality of all open objects to high to increase rendering fidelity</description>
+      <subdirectory>./</subdirectory>
       <file>SetQualityHighAll.FCMacro</file>
       <file>SetQualityHighAll.svg</file>
     </macro>
   </content>
 </package>
+
