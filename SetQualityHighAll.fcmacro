@@ -1,0 +1,47 @@
+PRESET = "HIGH"
+
+import FreeCAD
+
+EnableNavigationAnimations = True
+PointSize = 1.0
+LineWidth = 1.0
+Deviation = 0.5
+AngularDeflection = 6.4
+
+PointSize = App.ParamGet("User parameter:BaseApp/Macro/SetQuality/"+PRESET).GetFloat("PointSize")
+LineWidth = App.ParamGet("User parameter:BaseApp/Macro/SetQuality/"+PRESET).GetFloat("LineWidth")
+Deviation = App.ParamGet("User parameter:BaseApp/Macro/SetQuality/"+PRESET).GetFloat("Deviation")
+AngularDeflection = App.ParamGet("User parameter:BaseApp/Macro/SetQuality/"+PRESET).GetFloat("AngularDeflection")
+EnableNavigationAnimations = App.ParamGet("User parameter:BaseApp/Macro/SetQuality/"+PRESET).GetBool("EnableNavigationAnimations")
+
+AngDefString = '%0.3f deg' % AngularDeflection
+
+print("Setting parameters...")
+App.ParamGet("User parameter:BaseApp/Preferences/Mod/Part").SetFloat("MeshAngularDeflection", AngularDeflection)
+App.ParamGet("User parameter:BaseApp/Preferences/Mod/Part").SetFloat("MeshDeviation", Deviation)
+App.ParamGet("User parameter:BaseApp/Preferences/View").SetBool("UseNavigationAnimations", EnableNavigationAnimations)
+print("Done.")
+
+docs = App.listDocuments()
+
+for doc in docs:
+    print("")
+    print("==========================================")
+    print("Setting document:", doc)
+    print("==========================================\n")
+
+    App.setActiveDocument(doc)
+    
+    for obj in App.ActiveDocument.Objects:
+        try:
+            obj.ViewObject.Deviation=50.0
+            obj.ViewObject.AngularDeflection=AngDefString
+            obj.ViewObject.PointSize=PointSize
+            obj.ViewObject.LineWidth=LineWidth
+            obj.ViewObject.Deviation=Deviation
+            print("Success setting", obj.Label)
+        except:
+            ## print("=ERROR= setting", obj.Label)
+            pass
+
+
