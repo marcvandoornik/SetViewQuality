@@ -1,36 +1,26 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
-  <name>Example Package Format</name>
+  <name>SetViewQuality</name>
   <description>An example of the package.xml file format</description>
-  <version>2022.01</version>
-  <date>2022-01-07</date>
+  <version>2026.02.13</version>
+  <date>2026-02-13</date>
   <maintainer email="no-one@freecad.org">No Maintainer</maintainer>
   <license file="LICENSE">GPL-3.0-or-later</license>
-  <url type="repository" branch="main">https://github.com/chennes/FreeCAD-Package</url>
-  <icon>PackageIcon.svg</icon>
+  <url type="repository" branch="main">https://github.com/marcvandoornik/SetViewQuality</url>
+  <icon>SetQualityLowAll.svg</icon>
 
   <content>
-    <preferencepack>
-      <name>FreeCAD Classic Colors</name>
-      <description>FreeCAD default colors for core app and included Mods.</description>
-      <version>1.0.0</version>
-      <tag>color</tag>
-      <tag>stylesheet</tag>
-    </preferencepack>
-    <workbench>
-      <name>Metadata Creation Workbench</name>
-      <description>A set of tools to assist in creation of package.xml metadata files</description>
-      <classname>MetadataCreationWorkbench</classname>
-      <subdirectory>MCW</subdirectory>
-      <icon>Resources/mcw.svg</icon>
-      <tag>developers</tag>
-      <version>0.9.0-alpha</version>
-    </workbench>
     <macro>
-      <name>Problem Solver 9000</name>
-      <description>Deletes all emails in your inbox</description>
-      <subdirectory>./</subdirectory>
-      <file>PS9000.FCMacro</file>
+      <name>Set View Quality Low (All)</name>
+      <description>Set the view quality of all open objects to low to speed up rendering</description>
+      <file>SetQualityLowAll.FCMacro</file>
+      <file>SetQualityLowAll.svg</file>   
+    </macro>
+    <macro>
+      <name>Set View Quality High (All)</name>
+      <description>Set the view quality of all open objects to high to increase rendering fidelity</description>
+      <file>SetQualityHighAll.FCMacro</file>
+      <file>SetQualityHighAll.svg</file>
     </macro>
   </content>
 </package>
